@@ -3,29 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سياسة الخصوصية - مجلس التحدي</title>
+<title>مجلس التحدي: الخصوصية والدعم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700&display=swap">
 <style>
-body{font-family:Tahoma,"Segoe UI",sans-serif;max-width:46rem;margin:2rem auto;padding:0 1.2rem;line-height:1.9;color:#2d1b4e;background:#fff8fb}
-h1{color:#ff4f9a}h2{color:#3d8bff;font-size:1.2rem;margin-top:1.8rem}
+/* VOICE: calm, plain, trustworthy legal page for a cheerful family game.
+   IDEA: a printed rules card tucked in a board-game box.
+   PICTURE: the game's star mascot on a sunrise band at the top.
+   COLOUR and TYPE: pink #ff4f9a lead, sunny yellow support, deep plum ink; Lalezar titles, Tajawal body.
+   LAYOUT: one centred reading column, sections with short headings, contact box at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1d1430);--card:light-dark(#ffffff,#2a1f42);--ink:light-dark(#2d1b4e,#f3ecff);--mute:light-dark(#6b5a8a,#c3b6e0);--pink:#ff4f9a;--line:light-dark(#f1e4f0,#3d2f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+.hero{background:linear-gradient(165deg,#ffd3e6,#fff0b3 55%,#b6eeff);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(56px,7vw,80px);text-align:center;color:#2d1b4e}
+.hero svg{width:clamp(96px,16vw,140px);height:auto;display:block;margin:0 auto 8px}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);color:#c42a6f}
+.hero p{margin:.4rem 0 0;font-weight:700}
+main{max-width:46rem;margin:-40px auto 0;padding:0 16px 48px}
+.card{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 8px 0 var(--line)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+nav a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--pink);color:#fff;text-decoration:none;font-weight:700}
+nav a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h2{font-size:26px;color:var(--pink);margin-top:28px}
+p,li{margin:.5rem 0}ul{padding-inline-start:1.3rem}
+.date{color:var(--mute);font-size:15px}
+.contact{margin-top:28px;border:2px dashed var(--pink);border-radius:18px;padding:18px 20px}
+.mail{font-size:20px;font-weight:700;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
+html{scroll-padding-top:16px}
 </style>
 </head>
 <body>
-<h1>سياسة الخصوصية لتطبيق «مجلس التحدي»</h1>
-<p>آخر تحديث: ديسمبر 2026</p>
+<header class="hero">
+  <svg viewBox="0 -4 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="34" ry="5" fill="#2d1b4e" opacity=".12"/><path d="M60 10L75.9 42.2 111.4 47.3 85.7 72.3 91.7 107.7 60 91 28.3 107.7 34.3 72.3 8.6 47.3 44.1 42.2Z" fill="#ffd23f" stroke="#f59e0b" stroke-width="6" stroke-linejoin="round"/><path d="M60 22L70 44" stroke="#fff6c8" stroke-width="5" stroke-linecap="round" opacity=".8"/><circle cx="40" cy="68" r="5.5" fill="#ff8fbf" opacity=".8"/><circle cx="80" cy="68" r="5.5" fill="#ff8fbf" opacity=".8"/><path d="M45 60q5-7 10 0M65 60q5-7 10 0" stroke="#2d1b4e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M48 69q12 13 24 0z" fill="#c42a6f"/></svg>
+  <h1>مجلس التحدي</h1>
+  <p>سياسة الخصوصية والدعم</p>
+</header>
+<main>
+<div class="card">
+  <nav aria-label="أقسام الصفحة"><a href="#privacy">سياسة الخصوصية</a><a href="#support">الدعم والتواصل</a></nav>
 
-<h2>البيانات التي نجمعها</h2>
-<p>لا يجمع تطبيق «مجلس التحدي» أي بيانات شخصية، ولا يرسل أي معلومات إلى أي خادم. لا يحتاج التطبيق إلى تسجيل دخول أو حساب.</p>
+  <section id="privacy">
+    <h2>سياسة الخصوصية</h2>
+    <p class="date">آخر تحديث: 4 ديسمبر 2026</p>
+    <p>نلتزم في تطبيق «مجلس التحدي» بحماية خصوصيتك. توضح هذه السياسة كيف يتعامل التطبيق مع المعلومات.</p>
 
-<h2>البيانات المحفوظة على جهازك</h2>
-<p>يحفظ التطبيق إعداداتك فقط (مثل المظهر وسرعة المؤقت ومستوى الصوت) على جهازك نفسه، ولا تغادر هذه الإعدادات جهازك. أسماء الفرق التي تكتبها لا تُحفظ ولا تُرسل إلى أي جهة.</p>
+    <h2>البيانات التي نجمعها</h2>
+    <p>لا يجمع التطبيق أي بيانات شخصية، ولا يرسل أي معلومات إلى أي خادم. لا يحتاج التطبيق إلى تسجيل دخول أو إنشاء حساب، ويعمل بالكامل بدون إنترنت.</p>
 
-<h2>الإعلانات والتتبع</h2>
-<p>لا يحتوي التطبيق على إعلانات، ولا يستخدم أدوات تحليل أو تتبع، ولا يشارك أي بيانات مع أطراف ثالثة.</p>
+    <h2>البيانات المحفوظة على جهازك</h2>
+    <ul>
+      <li>يحفظ التطبيق إعداداتك فقط، مثل المظهر وسرعة المؤقت ومستوى الصوت، على جهازك نفسه ولا تغادره.</li>
+      <li>أسماء الفرق التي تكتبها أثناء اللعب لا تُحفظ بعد إغلاق اللعبة ولا تُرسل إلى أي جهة.</li>
+      <li>يمكنك حذف كل ما يحفظه التطبيق بحذف التطبيق من جهازك.</li>
+    </ul>
 
-<h2>الأطفال</h2>
-<p>التطبيق مناسب لجميع أفراد العائلة، ولا يجمع أي بيانات من الأطفال أو غيرهم.</p>
+    <h2>الإعلانات والتتبع والأطراف الثالثة</h2>
+    <p>لا يحتوي التطبيق على إعلانات، ولا يستخدم أدوات تحليل أو تتبع، ولا يشارك أي بيانات مع أي طرف ثالث.</p>
 
-<h2>التواصل</h2>
-<p>لأي استفسار عن هذه السياسة، تواصل معنا عبر: <strong>[ضع بريدك الإلكتروني هنا]</strong></p>
+    <h2>الأطفال</h2>
+    <p>التطبيق مناسب لجميع أفراد العائلة، ولا يجمع أي بيانات من الأطفال أو من غيرهم.</p>
+
+    <h2>التغييرات على هذه السياسة</h2>
+    <p>إذا غيّرنا هذه السياسة سننشر النسخة المحدثة في هذه الصفحة مع تاريخ التحديث.</p>
+  </section>
+
+  <section id="support">
+    <h2>الدعم والتواصل</h2>
+    <p>لأي سؤال عن اللعبة أو مشكلة تواجهها أو اقتراح لتحدٍّ جديد، أو أي استفسار عن هذه السياسة، راسلنا على البريد التالي وسنرد عليك في أقرب وقت:</p>
+    <div class="contact">
+      <div class="mail"><a href="mailto:saedwhmy75@gmail.com" style="color:inherit">saedwhmy75@gmail.com</a></div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 مجلس التحدي</footer>
+</main>
 </body>
 </html>
