@@ -48,16 +48,20 @@ jobs:
           done
           mkdir -p ~/private_keys
           KEY_PATH=~/private_keys/AuthKey_$KEY_ID.p8
-          # Accept either a base64-encoded key or the raw .p8 text.
-          if printf '%s' "$KEY_P8_B64" | grep -q 'BEGIN PRIVATE KEY'; then
-            printf '%s\n' "$KEY_P8_B64" > "$KEY_PATH"
+          # Accept the raw .p8 text, plain base64, a data: URL, or double-encoded base64.
+          RAW=$(printf '%s' "$KEY_P8_B64" | sed -E 's#^data:[^,]*,##')
+          if printf '%s' "$RAW" | grep -q 'BEGIN PRIVATE KEY'; then
+            printf '%s\n' "$RAW" > "$KEY_PATH"
           else
-            printf '%s' "$KEY_P8_B64" | tr -d '[:space:]' | base64 --decode > "$KEY_PATH"
+            printf '%s' "$RAW" | tr -d '[:space:]' | base64 --decode > "$KEY_PATH" 2>/dev/null || true
+            if ! grep -q 'BEGIN PRIVATE KEY' "$KEY_PATH" && tr -d '[:space:]' < "$KEY_PATH" | base64 --decode 2>/dev/null | grep -q 'BEGIN PRIVATE KEY'; then
+              tr -d '[:space:]' < "$KEY_PATH" | base64 --decode > "$KEY_PATH.tmp" && mv "$KEY_PATH.tmp" "$KEY_PATH"
+            fi
           fi
+          echo "Diagnostics: secret length=${#KEY_P8_B64}, decoded bytes=$(wc -c < "$KEY_PATH" | tr -d ' '), Team ID length=${#TEAM_ID}, Key ID length=${#KEY_ID}, Issuer ID length=${#ISSUER_ID}"
           if ! grep -q 'BEGIN PRIVATE KEY' "$KEY_PATH"; then
             echo "::error::ASC_KEY_P8_BASE64 did not decode to a valid .p8 private key"; exit 1
           fi
-          echo "Team ID length: ${#TEAM_ID} (expected 10)"
           {
             echo "TEAM_ID=$TEAM_ID"
             echo "KEY_ID=$KEY_ID"
