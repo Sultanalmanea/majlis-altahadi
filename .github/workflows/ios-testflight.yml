@@ -1,6 +1,7 @@
 # Builds the iOS app on a GitHub-hosted Mac and uploads it to App Store Connect (TestFlight).
 # Run it manually from the Actions tab: "Build & upload to TestFlight" -> Run workflow.
 #
+# The API key must have the Admin role (App Manager cannot create cloud distribution certificates).
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
 #   APPLE_TEAM_ID          10-character Team ID from developer.apple.com -> Membership
 #   ASC_KEY_ID             App Store Connect API key ID

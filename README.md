@@ -54,7 +54,7 @@ npx cap open ios
 ### الطريقة (ب): بدون Mac، عبر GitHub Actions
 
 1. ارفع هذا المجلد إلى مستودع خاص على GitHub.
-2. من App Store Connect اذهب إلى **Users and Access** ثم **Integrations** ثم **App Store Connect API**، وأنشئ مفتاحاً بصلاحية **App Manager**. نزّل ملف `.p8` واحفظ **Key ID** و**Issuer ID**.
+2. من App Store Connect اذهب إلى **Users and Access** ثم **Integrations** ثم **App Store Connect API**، وأنشئ مفتاحاً بصلاحية **Admin** (صلاحية App Manager لا تكفي للرفع). نزّل ملف `.p8` واحفظ **Key ID** و**Issuer ID**.
 3. في المستودع على GitHub: **Settings** ثم **Secrets and variables** ثم **Actions**، وأضف:
    - `APPLE_TEAM_ID`: من صفحة Membership في حساب المطوّر
    - `ASC_KEY_ID` و`ASC_ISSUER_ID`
