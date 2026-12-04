@@ -79,7 +79,8 @@ This is an offline party game for families and friends played on one shared devi
 
 ## صور الشاشة المطلوبة
 
-- **iPhone 6.9 بوصة** (1320 × 2868 بكسل): من 3 إلى 10 صور (إلزامي)
-- **iPad 13 بوصة** (2064 × 2752 بكسل): من 3 إلى 10 صور (إلزامي لأن التطبيق يدعم iPad)
+- **iPhone 6.3 بوصة (Dynamic Island medium)** (1206 × 2622): الملفات iphone-6.3-*
+- **iPhone 6.9 بوصة** (1320 × 2868): الملفات iphone-6.9-*
+- **iPad 13 بوصة** (2064 × 2752): الملفات ipad-13-*
 
 جاهزة في مجلد `store/screenshots`.
