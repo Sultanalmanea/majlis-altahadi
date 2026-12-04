@@ -58,6 +58,13 @@ jobs:
               tr -d '[:space:]' < "$KEY_PATH" | base64 --decode > "$KEY_PATH.tmp" && mv "$KEY_PATH.tmp" "$KEY_PATH"
             fi
           fi
+          # The key body without the BEGIN/END lines (binary DER) is wrapped back into PEM.
+          if ! grep -q 'BEGIN PRIVATE KEY' "$KEY_PATH" && [ "$(head -c1 "$KEY_PATH" | od -An -tx1 | tr -d ' ')" = "30" ]; then
+            { echo '-----BEGIN PRIVATE KEY-----'; base64 < "$KEY_PATH" | tr -d '\n' | fold -w64; echo; echo '-----END PRIVATE KEY-----'; } > "$KEY_PATH.tmp" && mv "$KEY_PATH.tmp" "$KEY_PATH"
+            echo "Wrapped DER key body into PEM"
+          fi
+          KIND=$(file -b "$KEY_PATH" 2>/dev/null | cut -c1-40)
+          echo "Decoded content type: $KIND"
           echo "Diagnostics: secret length=${#KEY_P8_B64}, decoded bytes=$(wc -c < "$KEY_PATH" | tr -d ' '), Team ID length=${#TEAM_ID}, Key ID length=${#KEY_ID}, Issuer ID length=${#ISSUER_ID}"
           if ! grep -q 'BEGIN PRIVATE KEY' "$KEY_PATH"; then
             echo "::error::ASC_KEY_P8_BASE64 did not decode to a valid .p8 private key"; exit 1
