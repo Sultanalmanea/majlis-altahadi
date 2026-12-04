@@ -5,7 +5,7 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#ffe3ef",
-    "scrollEnabled": false
+    "scrollEnabled": true
   },
   "plugins": {
     "SplashScreen": {
