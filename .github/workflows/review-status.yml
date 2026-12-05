@@ -1,0 +1,106 @@
+# Checks the App Store review status every hour.
+# When the status changes, it opens a GitHub issue, and GitHub emails the repository owner.
+name: App Store review status
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read status from App Store Connect
+        id: asc
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          BUNDLE_ID: com.majlisaltahadi.game
+        run: |
+          pip install --quiet pyjwt cryptography requests
+          python3 - <<'PY'
+          import base64, os, re, time, jwt, requests
+          kid = re.sub(r"\s", "", os.environ["KEY_ID"])
+          iss = re.sub(r"\s", "", os.environ["ISSUER_ID"])
+          raw = re.sub(r"^data:[^,]*,", "", os.environ["KEY_P8"].strip())
+          def to_pem(t):
+              if "BEGIN PRIVATE KEY" in t:
+                  return t
+              body = re.sub(r"\s", "", t)
+              try:
+                  dec = base64.b64decode(body)
+              except Exception:
+                  dec = b""
+              txt = dec.decode("utf-8", "ignore")
+              if "BEGIN PRIVATE KEY" in txt:
+                  return txt
+              if dec[:1] == b"\x30":  # DER key body
+                  b64 = base64.b64encode(dec).decode()
+              else:  # text that is only the base64 key body
+                  b64 = re.sub(r"\s", "", txt)
+              lines = "\n".join(b64[i:i+64] for i in range(0, len(b64), 64))
+              return f"-----BEGIN PRIVATE KEY-----\n{lines}\n-----END PRIVATE KEY-----\n"
+          pem = to_pem(raw)
+          now = int(time.time())
+          token = jwt.encode({"iss": iss, "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"},
+                             pem, algorithm="ES256", headers={"kid": kid, "typ": "JWT"})
+          h = {"Authorization": f"Bearer {token}"}
+          base = "https://api.appstoreconnect.apple.com/v1"
+          r = requests.get(f"{base}/apps", params={"filter[bundleId]": os.environ["BUNDLE_ID"]}, headers=h, timeout=30)
+          r.raise_for_status()
+          app = r.json()["data"][0]
+          r = requests.get(f"{base}/apps/{app['id']}/appStoreVersions",
+                           params={"limit": 1, "filter[platform]": "IOS"}, headers=h, timeout=30)
+          r.raise_for_status()
+          v = r.json()["data"][0]["attributes"]
+          state = v.get("appVersionState") or v.get("appStoreState") or "UNKNOWN"
+          print(f"Version {v.get('versionString')}: {state}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"state={state}\nversion={v.get('versionString')}\napp_id={app['id']}\n")
+          PY
+
+      - name: Open an issue when the status changes
+        uses: actions/github-script@v7
+        env:
+          STATE: ${{ steps.asc.outputs.state }}
+          VERSION: ${{ steps.asc.outputs.version }}
+          APP_ID: ${{ steps.asc.outputs.app_id }}
+        with:
+          script: |
+            const AR = {
+              WAITING_FOR_REVIEW: 'بانتظار المراجعة',
+              IN_REVIEW: 'قيد المراجعة الآن',
+              PENDING_DEVELOPER_RELEASE: 'تمت الموافقة! بانتظار أن تضغط Release',
+              PENDING_APPLE_RELEASE: 'تمت الموافقة، بانتظار النشر من Apple',
+              PROCESSING_FOR_DISTRIBUTION: 'تمت الموافقة، جاري التجهيز للنشر',
+              READY_FOR_DISTRIBUTION: 'تم النشر! التطبيق متاح الآن في App Store',
+              READY_FOR_SALE: 'تم النشر! التطبيق متاح الآن في App Store',
+              ACCEPTED: 'تمت الموافقة',
+              REJECTED: 'تم الرفض. افتح App Store Connect لقراءة سبب الرفض',
+              METADATA_REJECTED: 'رُفضت بيانات الصفحة (الوصف أو الصور). افتح App Store Connect لقراءة السبب',
+              INVALID_BINARY: 'النسخة المرفوعة غير صالحة',
+              DEVELOPER_REJECTED: 'سُحب التطبيق من المراجعة',
+              PREPARE_FOR_SUBMISSION: 'لم يُرسل للمراجعة بعد',
+            };
+            const s = process.env.STATE;
+            const title = `حالة «مجلس التحدي» ${process.env.VERSION}: ${AR[s] || s}`;
+            const {owner, repo} = context.repo;
+            const all = await github.paginate(github.rest.issues.listForRepo, {owner, repo, state: 'all', labels: 'review-status', per_page: 100});
+            const last = all.sort((a, b) => b.number - a.number)[0];
+            if (last && last.title === title) { core.info('No change: ' + s); return; }
+            try { await github.rest.issues.createLabel({owner, repo, name: 'review-status', color: 'ff4f9a'}); } catch (e) {}
+            const body = [
+              `**الحالة الجديدة:** ${AR[s] || s} (\`${s}\`)`,
+              '',
+              `افتح التطبيق في App Store Connect: https://appstoreconnect.apple.com/apps/${process.env.APP_ID}/distribution`,
+              '',
+              '_تُفحص الحالة تلقائياً كل ساعة._',
+            ].join('\n');
+            if (last && last.state === 'open') await github.rest.issues.update({owner, repo, issue_number: last.number, state: 'closed'});
+            await github.rest.issues.create({owner, repo, title, body, labels: ['review-status']});
+            core.info('Status changed: ' + s);
